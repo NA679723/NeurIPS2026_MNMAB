@@ -1,0 +1,137 @@
+
+library(tikzDevice)
+library(tictoc)
+
+U<-rnorm(1000000,0,1)
+f<-function(x){
+  -1*x^2-x+1
+}
+#Y<--1*f(1)+U
+#y_1<-0
+mean(as.numeric(f(0)+U<y_1))
+mean(as.numeric(f(1)+U<y_1))
+mean(as.numeric(f(2)+U<y_1))
+
+T<-10000
+ITE<-100
+
+R<-matrix(0,ITE,T)
+
+
+Ra<-matrix(0,ITE,T)
+
+
+for(ite in 1:ITE){
+  
+  U<-rnorm(N,0,1)
+  
+  
+#  ph_0<-0.4
+#  ph_1<-0.6
+#  ph_2<-0.4
+  
+  
+  
+  ph_0<-mean(as.numeric(f(0)+U>y_1))
+  ph_1<-mean(as.numeric(f(1)+U>y_1))
+  ph_2<-mean(as.numeric(f(2)+U>y_1))
+  
+  N_0<-N
+  N_1<-N
+  N_2<-N
+  
+  
+  
+  
+for(t in 1:T){
+  
+  g_0<-ph_0+sqrt(2*log(t)*(1/N_0))
+  g_1<-ph_1+sqrt(2*log(t)*(1/N_1))
+  g_2<-ph_2+sqrt(2*log(t)*(1/N_2))
+  
+  k<-which.max(c(g_0,g_1,g_2))
+
+  if((1==k)){
+    N_0<-N_0+1
+    ph_0<-((N_0-1)/N_0)*ph_0+(1/N_0)*as.numeric(f(0)+rnorm(1,0,1)<y_1)
+  }
+  if((2==k)){
+    N_1<-N_1+1
+    ph_1<-((N_1-1)/N_1)*ph_1+(1/N_1)*as.numeric(f(1)+rnorm(1,0,1)<y_1)
+  }
+  if((3==k)){
+    N_2<-N_2+1
+    ph_2<-((N_2-1)/N_2)*ph_2+(1/N_2)*as.numeric(f(2)+rnorm(1,0,1)<y_1)
+  }
+  
+  #  kap<-1.000001*kap
+  
+  R[ite,t]<-(N_0+N_2-2*N)
+  
+  Ra[ite,t]<-(N_0+N_1-2*N)
+  
+}
+}
+
+
+c(ph_0,ph_1,ph_2)
+c(g_0,g_1,g_2)
+c(N_0,N_1,N_2)
+
+
+tikz('tikz2.tex',width = 3.5, height = 3)
+
+
+
+
+
+plot(apply(R,2,mean),type="l",ylim=c(0,5000),xlab="",lty=4,ylab="",col=2,xaxt="n",yaxt="n")
+par(new=T)
+plot(apply(Ra,2,mean),type="l",ylim=c(0,5000),xlab="",lty=4,ylab="",col=3,xaxt="n",yaxt="n")
+par(new=T)
+plot(apply(RTH,2,mean),type="l",ylim=c(0,5000),xlab="",lty=4,ylab="",col=4,xaxt="n",yaxt="n")
+par(new=T)
+plot(apply(R1,2,mean),type="l",ylim=c(0,5000),xlab="",ylab="",col=2,xaxt="n",yaxt="n")
+par(new=T)
+plot(apply(R2,2,mean),type="l",ylim=c(0,5000),xlab="",ylab="",col=3,xaxt="n",yaxt="n")
+par(new=T)
+plot(apply(R3,2,mean),type="l",ylim=c(0,5000),xlab="",ylab="",col=4)
+
+
+
+dev.off() 
+
+
+
+
+plot(apply(R,2,mean),type="l",ylim=c(0,5000),xlab="",lty=4,ylab="",col=2,xaxt="n",yaxt="n")
+par(new=T)
+plot(apply(Ra,2,mean),type="l",ylim=c(0,5000),xlab="",lty=4,ylab="",col=3,xaxt="n",yaxt="n")
+par(new=T)
+plot(apply(RTH,2,mean),type="l",ylim=c(0,5000),xlab="",lty=4,ylab="",col=4,xaxt="n",yaxt="n")
+par(new=T)
+plot(apply(R1,2,mean),type="l",ylim=c(0,5000),xlab="",ylab="",col=2,xaxt="n",yaxt="n")
+par(new=T)
+plot(apply(R2,2,mean),type="l",ylim=c(0,5000),xlab="",ylab="",col=3,xaxt="n",yaxt="n")
+par(new=T)
+plot(apply(R3,2,mean),type="l",ylim=c(0,5000),xlab="",ylab="",col=4)
+
+
+
+
+#plot(apply(R,2,quantile,prob=0.975),type="l",ylim=c(0,500),xlab="",lty=5,ylab="")
+#par(new=T)
+#plot(apply(R1,2,quantile,prob=0.975),type="l",ylim=c(0,500),xlab="",ylab="",col=1)
+#par(new=T)
+#plot(apply(R2,2,quantile,prob=0.975),type="l",ylim=c(0,500),xlab="",ylab="",col=2)
+#par(new=T)
+#plot(apply(R3,2,quantile,prob=0.975),type="l",ylim=c(0,500),xlab="",ylab="",col=3)
+
+
+#plot(apply(R,2,quantile,prob=0.075),type="l",ylim=c(0,500),xlab="",lty=5,ylab="")
+#par(new=T)
+#plot(apply(R1,2,quantile,prob=0.075),type="l",ylim=c(0,500),xlab="",ylab="",col=1)
+#par(new=T)
+#plot(apply(R2,2,quantile,prob=0.075),type="l",ylim=c(0,500),xlab="",ylab="",col=2)
+#par(new=T)
+#plot(apply(R3,2,quantile,prob=0.075),type="l",ylim=c(0,500),xlab="",ylab="",col=3)

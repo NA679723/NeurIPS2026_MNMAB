@@ -1,0 +1,12 @@
+"Algorithm","ChosenDose","Proportion"
+"MND-B UCB (kappa = 0.1)","1 (100%)",1
+"MND-B UCB (kappa = 0.01)","1 (100%)",1
+"MND-B UCB (kappa = 0.001)","0 (100%)",1
+"MND-B UCB without confirmation","1 (100%)",1
+"Benefit UCB","2 (100%)",1
+"MED-TS for benefit (phi = 0.1)","1 (100%)",1
+"MED-TS for benefit (phi = 0.8)","1 (100%)",1
+"MED-TS for benefit (phi = 0.95)","1 (54%)",0.54
+"TS_A for benefit (phi = 0.1)","0 (100%)",1
+"TS_A for benefit (phi = 0.8)","1 (100%)",1
+"TS_A for benefit (phi = 0.95)","1 (100%)",1

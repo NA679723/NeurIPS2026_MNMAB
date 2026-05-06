@@ -1,0 +1,12 @@
+"Algorithm","ChosenDose","Proportion"
+"MND-H UCB (kappa = 0.1)","0 (100%)",1
+"MND-H UCB (kappa = 0.01)","0 (100%)",1
+"MND-H UCB (kappa = 0.001)","0 (100%)",1
+"MND-H UCB without confirmation","0 (100%)",1
+"Harmless UCB","3 (84%)",0.84
+"MED-TS for harmless (phi = 0.05)","0 (100%)",1
+"MED-TS for harmless (phi = 0.1)","1 (54%)",0.54
+"MED-TS for harmless (phi = 0.3)","2 (100%)",1
+"TS_A for harmless (phi = 0.05)","8 (100%)",1
+"TS_A for harmless (phi = 0.1)","0 (56%)",0.56
+"TS_A for harmless (phi = 0.3)","1 (92%)",0.92
